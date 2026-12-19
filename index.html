@@ -3,498 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autohaus Peters Warendorf — Kfz-Meisterwerkstatt &amp; Autohaus</title>
-<meta name="claude:search" content="Demo website, version 2.0 in the NOCTA style, for Autohaus Peters, a free Kfz-Meisterwerkstatt and car dealership in Warendorf, Germany. Dark, cinematic black-and-red design with car photos, a services list, online booking and a built-in CRM board where bookings move between columns. German with an English switch.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: quiet, expensive, night-time. IDEA: a private car atelier after hours, one lit bay in the dark.
-   PICTURE: full-bleed hero car with red glow; photo tiles for each service. COLOUR: near-black, graphite, one signal red.
-   TYPE: Unbounded for titles, Manrope for text. LAYOUT: full-bleed bands, site + CRM board on #crm. */
-:root{color-scheme:dark;--bg:#0b0b0d;--bg2:#131316;--card:#18181c;--line:#2a2a30;--ink:#f2efea;--mute:#a19d97;--red:#e0283a;--red2:#ff4d5e;--head:"Unbounded",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
-h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
-p{margin:0}a{color:inherit}img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 15px var(--body);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
-.btn:hover{background:var(--red2);transform:translateY(-1px)}
-.btn.line{background:transparent;border:1px solid #4a4a52}.btn.line:hover{border-color:var(--ink);background:transparent}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
-.eyebrow{color:var(--red2);font-weight:700;font-size:14px}
-.sec{padding:clamp(56px,8vw,110px) 0}
-.sec h2{font-size:clamp(28px,4vw,46px)}
-.lead{color:var(--mute);font-size:17px;max-width:60ch;margin-top:14px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* cookie consent (demo) */
-.ck{position:fixed;left:20px;bottom:20px;z-index:90;width:min(440px,calc(100vw - 40px));background:rgba(19,19,22,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.55);transform:translateY(24px);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.ck.show{transform:none;opacity:1}
-.ck h3{font-size:17px;display:flex;align-items:center;gap:10px}
-.ck h3 i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
-.ck p{color:var(--mute);font-size:14px;line-height:1.55;margin:10px 0 16px}
-.ck .row,.ckm .row{display:flex;gap:8px;flex-wrap:wrap}
-.ck .btn,.ckm .btn{min-height:42px;padding:0 18px;font-size:14px;flex:1 1 auto;justify-content:center}
-.ckbadge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red2);border:1px solid rgba(224,40,58,.45);border-radius:999px;padding:2px 9px;margin-bottom:10px}
-.ckm{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.66);backdrop-filter:blur(4px)}
-.ckm[hidden],.ck[hidden]{display:none}
-.ckm .panel{width:min(680px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:26px}
-.ckm h2{font-size:22px;margin-bottom:6px}
-.ckm .lead{color:var(--mute);font-size:14px;margin:0 0 18px}
-.ckc{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card)}
-.ckc summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer}
-.ckc summary::-webkit-details-marker{display:none}
-.ckc summary b{flex:1;font-size:15px}
-.ckc summary small{display:block;color:var(--mute);font-weight:500;font-size:13px;margin-top:2px}
-.ckc .chev{color:var(--mute);transition:transform .2s}.ckc[open] .chev{transform:rotate(180deg)}
-.sw{position:relative;flex:none;width:46px;height:26px}
-.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-.sw span{position:absolute;inset:0;border-radius:999px;background:#3a3a42;transition:background .2s}
-.sw span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
-.sw input:checked+span{background:var(--red)}.sw input:checked+span::after{transform:translateX(20px)}
-.sw input:disabled+span{opacity:.55}.sw input:focus-visible+span{outline:2px solid var(--red2);outline-offset:3px}
-.ckt{width:100%;border-collapse:collapse;font-size:13px}
-.ckwrap{padding:0 18px 16px;overflow-x:auto}
-.ckt th,.ckt td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
-.ckt th{color:var(--mute);font-weight:600;white-space:nowrap}
-.ckt td:first-child{font-family:ui-monospace,Menlo,monospace;color:var(--ink);white-space:nowrap}
-.ckm .row{margin-top:18px}
-.cklink{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
-.cktoast{position:fixed;left:50%;bottom:24px;z-index:96;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#000;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;transition:.3s;pointer-events:none}
-.cktoast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:600px){.ck{left:12px;right:12px;bottom:12px;width:auto}.ckm .panel{padding:20px}}
-</style>
+<title>Kfz-Werkstatt Warendorf – Autohaus Peters | TÜV im Haus</title>
+<meta name="description" content="Freie Kfz-Meisterwerkstatt in Warendorf: Reparatur aller Marken, Inspektion, HU/AU im Haus (Mo, Mi, Fr), Hol- und Bringservice. Termin online anfragen.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://illialyshtvan-sketch.github.io/autohaus-peters/">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Autohaus Peters Warendorf">
+<meta property="og:title" content="Kfz-Werkstatt Warendorf – Autohaus Peters | TÜV im Haus">
+<meta property="og:description" content="Freie Kfz-Meisterwerkstatt in Warendorf: Reparatur aller Marken, Inspektion, HU/AU im Haus (Mo, Mi, Fr), Hol- und Bringservice. Termin online anfragen.">
+<meta property="og:url" content="https://illialyshtvan-sketch.github.io/autohaus-peters/">
+<meta property="og:image" content="https://illialyshtvan-sketch.github.io/autohaus-peters/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/unbounded-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AutoRepair","@id":"https://illialyshtvan-sketch.github.io/autohaus-peters/#business","name":"Autohaus Peters","legalName":"Autohaus Peters und Rohr GbR","url":"https://illialyshtvan-sketch.github.io/autohaus-peters/","telephone":"+4925817894670","email":"info@autohauspeters.com","image":"https://illialyshtvan-sketch.github.io/autohaus-peters/img/og.jpg","address":{"@type":"PostalAddress","streetAddress":"Waterstroate 22","postalCode":"48231","addressLocality":"Warendorf","addressRegion":"Nordrhein-Westfalen","addressCountry":"DE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"15:00"}],"areaServed":{"@type":"City","name":"Warendorf"},"hasMap":"https://www.google.com/maps/search/?api=1&query=Autohaus+Peters+und+Rohr+Waterstroate+22+48231+Warendorf"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Reparieren Sie alle Automarken?","acceptedAnswer":{"@type":"Answer","text":"Ja. Als freie Kfz-Meisterwerkstatt arbeiten wir an Fahrzeugen aller Marken und Typen, vom Kleinwagen bis zum Transporter."}},{"@type":"Question","name":"Verliere ich die Herstellergarantie, wenn ich nicht in der Vertragswerkstatt warten lasse?","acceptedAnswer":{"@type":"Answer","text":"Nein. Wartung nach Herstellervorgaben mit geeigneten Teilen erhält Ihre Garantie – auch bei uns als freier Werkstatt."}},{"@type":"Question","name":"Wann ist die HU/AU bei Ihnen möglich?","acceptedAnswer":{"@type":"Answer","text":"Die Haupt- und Abgasuntersuchung findet direkt bei uns statt: montags und mittwochs um 9:00 Uhr, freitags um 14:30 Uhr. Am besten fragen Sie vorab einen Termin an."}},{"@type":"Question","name":"Bieten Sie einen Hol- und Bringservice an?","acceptedAnswer":{"@type":"Answer","text":"Ja. Auf Wunsch holen wir Ihr Auto ab und bringen es nach getaner Arbeit zurück."}},{"@type":"Question","name":"Wann haben Sie geöffnet?","acceptedAnswer":{"@type":"Answer","text":"Montag bis Freitag von 8:00 bis 19:00 Uhr und samstags von 8:00 bis 15:00 Uhr. Sonntags ist geschlossen."}}]}]}</script>
 </head>
 <body>
-
-<style>
-.demo{background:#e0283a;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:7px 12px}
-.demo a{color:#fff}
-.hdr{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
-.hdr .wrap{display:flex;align-items:center;gap:20px;height:72px}
-.logo{font:600 20px var(--head);letter-spacing:.16em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
-.logo small{font:500 11px var(--body);letter-spacing:.08em;color:var(--mute)}
-.nav{display:flex;gap:26px;margin-left:auto}
-.nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
-.tools{display:flex;gap:10px;align-items:center}
-.lng{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lng button{background:none;border:0;color:var(--mute);font:700 12px var(--body);padding:7px 11px;border-radius:999px;cursor:pointer;min-height:32px}
-.lng button[aria-pressed=true]{background:var(--ink);color:#000}
-.crmlink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;font-weight:700;font-size:14px}
-.crmlink b{background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
-.hdr .btn{min-height:40px;padding:0 18px}
-@media(max-width:520px){.logo small{display:none}.crmlink{padding:0 10px}}
-@media(max-width:980px){.nav{display:none}.hdr .btn{display:none}.tools{margin-left:auto}}
-</style>
-<div class="demo"><span data-de="Designentwurf (Demo) für Autohaus Peters, Warendorf" data-en="Design draft (demo) for Autohaus Peters, Warendorf">Designentwurf (Demo) für Autohaus Peters, Warendorf</span> · <a href="https://claude.ai/artifact/DkrXQCpa8zH82LeHQLeups" target="_blank" rel="noopener" data-de="erstellt von Luco" data-en="made by Luco">erstellt von Luco</a></div>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="hdr"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Peters, Start"><i></i>PETERS<small>AUTOHAUS</small></a>
-  <nav class="nav" aria-label="Main">
-    <a href="#services" data-de="Leistungen" data-en="Services">Leistungen</a>
-    <a href="#werkstatt" data-de="Werkstatt" data-en="Workshop">Werkstatt</a>
-    <a href="#angebot" data-de="Angebot" data-en="Overview">Angebot</a>
-    <a href="#book" data-de="Termin" data-en="Booking">Termin</a>
+  <a class="logo" href="./" aria-label="Autohaus Peters, Startseite"><i></i>PETERS<small>AUTOHAUS</small></a>
+  <nav class="nav" aria-label="Hauptmenü">
+    <details class="dd"><summary>Leistungen</summary><div class="menu"><a href="inspektion-warendorf/">Inspektion &amp; Wartung</a><a href="tuev-warendorf/">HU/AU (TÜV)</a><a href="autoreparatur-warendorf/">Reparatur</a><a href="reifenwechsel-warendorf/">Reifenservice</a><a href="klimaservice-warendorf/">Klimaservice</a><a href="karosserie-warendorf/">Karosserie &amp; Glas</a><a href="hol-und-bringservice/">Hol- &amp; Bringservice</a><a href="hochzeitsauto-warendorf/">Hochzeitsauto</a></div></details>
+    <a href="#werkstatt">Werkstatt</a>
+    <a href="kontakt/">Kontakt</a>
+    <a class="tel" href="tel:+4925817894670">02581 / 789 46 70</a>
+    <a class="btn" href="#termin">Termin anfragen</a>
   </nav>
-  <div class="tools">
-    <div class="lng" role="group" aria-label="Language"><button type="button" id="l-de" aria-pressed="true">DE</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
-    <a class="crmlink" href="#crm">CRM <b id="newCount">0</b></a>
-    <a class="btn" href="#book" data-de="Termin buchen" data-en="Book a visit">Termin buchen</a>
-  </div>
+  <details class="mnav"><summary>Menü</summary><div class="panel">
+    <a href="./">Startseite</a><b>Leistungen</b><a href="inspektion-warendorf/">Inspektion &amp; Wartung</a><a href="tuev-warendorf/">HU/AU (TÜV)</a><a href="autoreparatur-warendorf/">Reparatur</a><a href="reifenwechsel-warendorf/">Reifenservice</a><a href="klimaservice-warendorf/">Klimaservice</a><a href="karosserie-warendorf/">Karosserie &amp; Glas</a><a href="hol-und-bringservice/">Hol- &amp; Bringservice</a><a href="hochzeitsauto-warendorf/">Hochzeitsauto</a><b>Mehr</b><a href="#werkstatt">Werkstatt</a><a href="kontakt/">Kontakt &amp; Anfahrt</a><a href="#termin">Termin anfragen</a><a href="tel:+4925817894670">Anrufen: 02581 / 789 46 70</a>
+  </div></details>
 </div></header>
-
-<main id="site">
-
-<style>
-.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:zoom 18s ease-out both}
-@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(11,11,13,.92) 88%,var(--bg))}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,6vw,72px)}
-.hero h1{font-size:clamp(30px,6.4vw,80px);max-width:14ch}
-.hero .lead{color:#cfcac3}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:44px}
-.facts div{background:rgba(19,19,22,.92);padding:18px 20px}
-.facts b{display:block;font:600 22px var(--head)}
-.facts span{color:var(--mute);font-size:14px}
-@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.hero{min-height:0;padding-top:58vw}.hero img{height:78vw;bottom:auto;object-position:50% 40%}.hero::after{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,var(--bg) 62vw)}.facts{margin-top:30px}}
-</style>
-<section class="hero" id="top">
-  <img src="img/hero.jpg" alt="" fetchpriority="high">
+<main id="inhalt">
+<section class="hero">
+  <img src="img/hero.webp" width="1600" height="1067" alt="Sportwagen mit Scheinwerfern im Dunkeln vor rotem Licht" fetchpriority="high">
   <div class="wrap">
-    <p class="eyebrow" data-de="Warendorf · Waterstroate 22" data-en="Warendorf · Waterstroate 22">Warendorf · Waterstroate 22</p>
-    <h1 data-de="Ihr Auto. Unsere Leidenschaft." data-en="Your car. Our passion.">Ihr Auto. Unsere Leidenschaft.</h1>
-    <p class="lead" data-de="Freie Kfz-Meisterwerkstatt und Autohaus: Reparatur aller Fabrikate, HU/AU direkt im Haus sowie Neu- und Gebrauchtwagen. Sie buchen online, auf Wunsch holen und bringen wir Ihr Auto." data-en="Independent master workshop and car dealership: repairs for all makes, inspections in-house, plus new and used cars. You book online, and if you like we collect and return your car.">Freie Kfz-Meisterwerkstatt und Autohaus: Reparatur aller Fabrikate, HU/AU direkt im Haus sowie Neu- und Gebrauchtwagen. Sie buchen online, auf Wunsch holen und bringen wir Ihr Auto.</p>
-    <div class="cta"><a class="btn" href="#book" data-de="Termin online buchen" data-en="Book online">Termin online buchen</a><a class="btn line" href="#services" data-de="Leistungen ansehen" data-en="View services">Leistungen ansehen</a></div>
+    <p class="eyebrow">Ihr Auto. Unsere Leidenschaft.</p>
+    <h1>Kfz-Meisterwerkstatt in Warendorf</h1>
+    <p class="lead">Freie Werkstatt und Autohaus an der Waterstroate: Reparatur aller Fabrikate, HU/AU direkt im Haus sowie Neu- und Gebrauchtwagen. Auf Wunsch holen und bringen wir Ihr Auto.</p>
+    <div class="cta"><a class="btn" href="#termin">Termin anfragen</a><a class="btn line" href="tel:+4925817894670">Anrufen: 02581 / 789 46 70</a></div>
     <div class="facts">
-      <div><b data-de="Alle" data-en="All">Alle</b><span data-de="Marken und Fabrikate" data-en="makes and models">Marken und Fabrikate</span></div>
-      <div><b>HU/AU</b><span data-de="direkt im Haus" data-en="in-house">direkt im Haus</span></div>
-      <div><b>3×</b><span data-de="TÜV pro Woche (Mo · Mi · Fr)" data-en="TÜV a week (Mon · Wed · Fri)">TÜV pro Woche (Mo · Mi · Fr)</span></div>
-      <div><b>08–19</b><span data-de="Mo–Fr, Sa 08–15 Uhr" data-en="Mon–Fri, Sat 08–15">Mo–Fr, Sa 08–15 Uhr</span></div>
+      <div><b>Alle</b><span>Marken und Fabrikate</span></div>
+      <div><b>HU/AU</b><span>direkt im Haus</span></div>
+      <div><b>3×</b><span>TÜV pro Woche (Mo · Mi · Fr)</span></div>
+      <div><b>08–19</b><span>Mo–Fr, Sa 08–15 Uhr</span></div>
     </div>
   </div>
 </section>
 
-<style>
-.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
-.tile{position:relative;border-radius:20px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;background:var(--card);isolation:isolate}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
-.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.88))}
-.tile:hover img{transform:scale(1.05)}
-.tile .in{padding:22px}
-.tile h3{font-size:19px}
-.tile p{color:#d3cfc9;font-size:14px;margin-top:8px}
-.tile .pr{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;white-space:nowrap}
-.tile.plain{background:linear-gradient(160deg,#2a0b10,#120709 60%);border:1px solid #3b1219}
-.tile.plain::after{display:none}
-.tile.plain .ico{position:absolute;top:22px;left:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--red);display:grid;place-items:center}
-@media(max-width:1000px){.svc-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.svc-grid{grid-template-columns:1fr}.tile{min-height:360px}}
-</style>
-<section class="sec" id="services"><div class="wrap">
-  <p class="eyebrow" data-de="Leistungen" data-en="Services">Leistungen</p>
-  <h2 data-de="Alles rund ums Auto an einem Ort" data-en="Everything your car needs, under one roof">Alles rund ums Auto an einem Ort</h2>
-  <p class="lead" data-de="Wir arbeiten herstellerspezifisch und nach Vorgaben und kümmern uns um Ihr Fahrzeug, damit Sie sicher unterwegs sind." data-en="We work to manufacturer specifications and take care of your vehicle so that you stay safe on the road.">Wir arbeiten herstellerspezifisch und nach Vorgaben und kümmern uns um Ihr Fahrzeug, damit Sie sicher unterwegs sind.</p>
-  <div class="svc-grid">
-    <article class="tile"><img src="img/mechanic.jpg" alt="Mechaniker arbeitet am Motor" loading="lazy"><div class="in"><h3 data-de="Inspektion &amp; Reparatur" data-en="Service and repair">Inspektion &amp; Reparatur</h3><p data-de="Wartung und Reparatur aller Fabrikate, vom Kleinwagen bis zum Transporter." data-en="Maintenance and repair for all makes, from small cars to vans.">Wartung und Reparatur aller Fabrikate, vom Kleinwagen bis zum Transporter.</p><span class="pr" data-de="alle Fabrikate" data-en="all makes">alle Fabrikate</span></div></article>
-    <article class="tile"><img src="img/brakes.jpg" alt="Bremsscheibe und Bremssattel" loading="lazy"><div class="in"><h3 data-de="HU/AU (TÜV)" data-en="HU/AU (TÜV)">HU/AU (TÜV)</h3><p data-de="Haupt- und Abgasuntersuchung direkt bei uns im Haus, dreimal pro Woche." data-en="Main and emissions inspection right here in the workshop, three times a week.">Haupt- und Abgasuntersuchung direkt bei uns im Haus, dreimal pro Woche.</p><span class="pr" data-de="Mo · Mi · Fr" data-en="Mon · Wed · Fri">Mo · Mi · Fr</span></div></article>
-    <article class="tile"><img src="img/detailing.jpg" alt="Karosserie wird poliert" loading="lazy"><div class="in"><h3 data-de="Karosserie &amp; Glas" data-en="Bodywork and glass">Karosserie &amp; Glas</h3><p data-de="Von Kratzern bis Unfallschaden: Instandsetzung der Karosserie und Glasreparatur." data-en="From scratches to accident damage: bodywork repair and glass repair.">Von Kratzern bis Unfallschaden: Instandsetzung der Karosserie und Glasreparatur.</p><span class="pr" data-de="Karosserie · Glas" data-en="Body · Glass">Karosserie · Glas</span></div></article>
-    <article class="tile plain"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4d5e" stroke-width="2"><path d="M3 13l2-6h14l2 6v5h-3m-12 0H3v-5m0 0h18M7 18a2 2 0 104 0 2 2 0 00-4 0zm6 0a2 2 0 104 0 2 2 0 00-4 0"/></svg></span><div class="in"><h3 data-de="Hol- &amp; Bringservice" data-en="Pick-up and delivery">Hol- &amp; Bringservice</h3><p data-de="Wir holen Ihr Auto ab und bringen es zurück. Sie verlieren keine Zeit." data-en="We collect your car and bring it back, so you lose no time.">Wir holen Ihr Auto ab und bringen es zurück. Sie verlieren keine Zeit.</p><span class="pr" data-de="auf Wunsch" data-en="on request">auf Wunsch</span></div></article>
-  </div>
+<section class="sec" id="leistungen"><div class="wrap">
+  <p class="eyebrow">Leistungen</p>
+  <h2>Alles rund ums Auto an einem Ort</h2>
+  <p class="lead">Wir arbeiten herstellerspezifisch und nach Vorgaben und kümmern uns um Ihr Fahrzeug, damit Sie sicher unterwegs sind.</p>
+  <div class="svc-grid"><a class="tile" href="inspektion-warendorf/"><img src="img/mechanic.webp" width="820" height="1230" alt="Kfz-Mechaniker arbeitet im Motorraum" loading="lazy" decoding="async"><div class="in"><h3>Inspektion &amp; Reparatur</h3><p>Wartung und Reparatur aller Fabrikate, vom Kleinwagen bis zum Transporter.</p><span class="pr">alle Fabrikate →</span></div></a><a class="tile" href="tuev-warendorf/"><img src="img/brakes.webp" width="820" height="1025" alt="Bremsscheibe und Bremssattel" loading="lazy" decoding="async"><div class="in"><h3>HU/AU (TÜV)</h3><p>Haupt- und Abgasuntersuchung direkt bei uns im Haus, dreimal pro Woche.</p><span class="pr">Mo · Mi · Fr →</span></div></a><a class="tile" href="karosserie-warendorf/"><img src="img/detailing.webp" width="820" height="1025" alt="Karosserie eines dunklen Autos wird poliert" loading="lazy" decoding="async"><div class="in"><h3>Karosserie &amp; Glas</h3><p>Von Kratzern bis Unfallschaden: Instandsetzung der Karosserie und Glasreparatur.</p><span class="pr">Karosserie · Glas →</span></div></a><a class="tile plain" href="hol-und-bringservice/"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4d5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-6h14l2 6v5h-3m-12 0H3v-5m0 0h18M7 18a2 2 0 104 0 2 2 0 00-4 0zm6 0a2 2 0 104 0 2 2 0 00-4 0"/></svg></span><div class="in"><h3>Hol- &amp; Bringservice</h3><p>Wir holen Ihr Auto ab und bringen es zurück. Sie verlieren keine Zeit.</p><span class="pr">auf Wunsch →</span></div></a></div>
 </div></section>
 
-<style>
-.studio{background:var(--bg2)}
-.studio .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
-.studio .ph{border-radius:22px;overflow:hidden;aspect-ratio:16/10}
-.studio .ph img{width:100%;height:100%;object-fit:cover}
-.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
-.ticks li{display:flex;gap:14px;align-items:flex-start}
-.ticks li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
-@media(max-width:860px){.studio .grid{grid-template-columns:1fr}}
-</style>
-<section class="sec studio" id="werkstatt"><div class="wrap grid">
-  <div class="ph"><img src="img/lounge.jpg" alt="Werkstatt und Kundenbereich (Platzhalterfoto)" loading="lazy"></div>
+<section class="sec alt" id="werkstatt"><div class="wrap split">
+  <div class="ph"><img src="img/lounge.webp" width="1400" height="788" alt="Symbolbild: Kundenbereich mit Blick in die Werkstatt" loading="lazy" decoding="async"></div>
   <div>
-    <p class="eyebrow" data-de="Willkommen bei Peters" data-en="Welcome to Peters">Willkommen bei Peters</p>
-    <h2 data-de="Zuverlässigkeit und Sicherheit für Ihr Fahrzeug" data-en="Reliability and safety for your vehicle">Zuverlässigkeit und Sicherheit für Ihr Fahrzeug</h2>
-    <p class="lead" data-de="Als freie Kfz-Meisterwerkstatt und Autohaus führen wir Arbeiten an allen Fahrzeugtypen qualitätsgerecht und herstellerspezifisch durch." data-en="As an independent master workshop and car dealership we carry out work on all vehicle types to a high standard and to manufacturer specifications.">Als freie Kfz-Meisterwerkstatt und Autohaus führen wir Arbeiten an allen Fahrzeugtypen qualitätsgerecht und herstellerspezifisch durch.</p>
+    <p class="eyebrow">Willkommen bei Peters</p>
+    <h2>Zuverlässigkeit und Sicherheit für Ihr Fahrzeug</h2>
+    <p class="lead">Als freie Kfz-Meisterwerkstatt und Autohaus führen wir Arbeiten an allen Fahrzeugtypen qualitätsgerecht und herstellerspezifisch durch.</p>
     <ul class="ticks">
-      <li data-de="Reparatur und Wartung aller Marken nach Herstellervorgaben" data-en="Repair and maintenance of all makes to manufacturer specifications">Reparatur und Wartung aller Marken nach Herstellervorgaben</li>
-      <li data-de="Haupt- und Abgasuntersuchung direkt bei uns" data-en="Main and emissions inspection right here with us">Haupt- und Abgasuntersuchung direkt bei uns</li>
-      <li data-de="Neu- und Gebrauchtwagen zu fairen Konditionen" data-en="New and used cars on fair terms">Neu- und Gebrauchtwagen zu fairen Konditionen</li>
-      <li data-de="Hol- und Bringservice: Sie verlieren keine Zeit" data-en="Pick-up and delivery service: you lose no time">Hol- und Bringservice: Sie verlieren keine Zeit</li>
+      <li>Reparatur und Wartung aller Marken nach Herstellervorgaben</li>
+      <li>Haupt- und Abgasuntersuchung direkt bei uns</li>
+      <li>Neu- und Gebrauchtwagen zu fairen Konditionen</li>
+      <li>Hol- und Bringservice: Sie verlieren keine Zeit</li>
     </ul>
   </div>
 </div></section>
 
-<style>
-.ptable{margin-top:36px;border-top:1px solid var(--line)}
-.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.prow b{font-weight:600}.prow span{color:var(--mute);font-size:14px;display:block}
-.prow em{font-style:normal;font-family:var(--head);font-size:18px;white-space:nowrap}
-</style>
 <section class="sec" id="angebot"><div class="wrap">
-  <p class="eyebrow" data-de="Angebot" data-en="Overview">Angebot</p>
-  <h2 data-de="Alle Leistungen im Überblick" data-en="All services at a glance">Alle Leistungen im Überblick</h2>
-  <p class="lead" data-de="Konkrete Kosten nennen wir Ihnen nach Prüfung Ihres Fahrzeugs." data-en="We give you exact costs after we have inspected your vehicle.">Konkrete Kosten nennen wir Ihnen nach Prüfung Ihres Fahrzeugs.</p>
-  <div class="ptable" id="ptable"></div>
+  <p class="eyebrow">Angebot</p>
+  <h2>Alle Leistungen im Überblick</h2>
+  <p class="lead">Konkrete Kosten nennen wir Ihnen nach Prüfung Ihres Fahrzeugs.</p>
+  <div class="ptable"><a class="prow" href="autoreparatur-warendorf/"><div><b>Reparatur aller Fabrikate</b><span>herstellerspezifisch, vom Kleinwagen bis zum Transporter</span></div><em>alle Marken</em></a><a class="prow" href="tuev-warendorf/"><div><b>Haupt- und Abgasuntersuchung (HU/AU)</b><span>direkt bei uns im Haus</span></div><em>Mo · Mi · Fr</em></a><a class="prow" href="inspektion-warendorf/"><div><b>Inspektion &amp; Kundendienst</b><span>Wartung nach Herstellervorgaben, ohne Garantieverlust</span></div><em>auf Anfrage</em></a><a class="prow" href="reifenwechsel-warendorf/"><div><b>Reifenservice &amp; Einlagerung</b><span>Wechsel, Wuchten und sichere Einlagerung Ihrer Räder</span></div><em>saisonal</em></a><a class="prow" href="klimaservice-warendorf/"><div><b>Klimaanlagen-Service</b><span>Prüfung, Desinfektion und Befüllung</span></div><em>auf Anfrage</em></a><a class="prow" href="karosserie-warendorf/"><div><b>Karosserie &amp; Glasreparatur</b><span>von Kratzern bis Unfallschaden</span></div><em>auf Anfrage</em></a><a class="prow" href="#termin"><div><b>Neu- und Gebrauchtwagen</b><span>Beratung und Verkauf zu fairen Konditionen</span></div><em>vor Ort</em></a><a class="prow" href="hol-und-bringservice/"><div><b>Hol- und Bringservice</b><span>wir holen Ihr Auto ab und bringen es zurück</span></div><em>auf Wunsch</em></a><a class="prow" href="hochzeitsauto-warendorf/"><div><b>Hochzeitsfahrzeug Buick LeSabre</b><span>Klassiker für Hochzeit, Jubiläum, Abiball oder einfach so</span></div><em>auf Anfrage</em></a></div>
 </div></section>
 
-<style>
-.book{background:var(--bg2)}
-.book .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px)}
-.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
-.form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form label{display:grid;gap:6px;font-size:14px;font-weight:700}
-.form input,.form select,.form textarea{width:100%;min-height:48px;background:#0f0f12;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 16px var(--body);padding:11px 14px}
-.form textarea{min-height:90px;resize:vertical}
-.form input::placeholder,.form textarea::placeholder{color:#6d6a66}
-.form .btn{justify-self:start}
-.ok{display:none;border:1px solid #2f6b47;background:#0f2419;color:#b9f0cf;border-radius:14px;padding:14px 16px;font-weight:600}
-.ok.show{display:block}
-.err{color:var(--red2);font-size:14px;font-weight:600;min-height:20px}
-.contacts{display:grid;gap:14px;margin-top:28px}
-.contacts div{border-top:1px solid var(--line);padding-top:14px}
-.contacts span{display:block;color:var(--mute);font-size:13px}
-@media(max-width:860px){.book .grid{grid-template-columns:1fr}.form .two{grid-template-columns:1fr}}
-</style>
-<section class="sec book" id="book"><div class="wrap grid">
+<section class="sec alt" id="ablauf"><div class="wrap">
+  <p class="eyebrow">So läuft's ab</p>
+  <h2>In drei Schritten zum fertigen Auto</h2>
+  <div class="steps">
+    <div class="step"><h3>Termin anfragen</h3><p>Online in einer Minute oder telefonisch unter 02581 / 789 46 70. Wir bestätigen den Termin telefonisch.</p></div>
+    <div class="step"><h3>Prüfung &amp; Kosten</h3><p>Wir prüfen Ihr Fahrzeug und nennen Ihnen die konkreten Kosten.</p></div>
+    <div class="step"><h3>Auto abholen</h3><p>Sie holen Ihr Auto ab – oder wir bringen es Ihnen mit unserem Hol- und Bringservice zurück.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="band">
+    <div><h2>Was unsere Kunden sagen</h2><p>Lesen Sie die Bewertungen unserer Kunden auf Google – und teilen Sie nach Ihrem Besuch gern Ihre eigene Erfahrung.</p></div>
+    <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Autohaus+Peters+und+Rohr+Waterstroate+22+48231+Warendorf" target="_blank" rel="noopener">Bewertungen auf Google</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2><div class="faq"><details><summary>Reparieren Sie alle Automarken?</summary><p>Ja. Als freie Kfz-Meisterwerkstatt arbeiten wir an Fahrzeugen aller Marken und Typen, vom Kleinwagen bis zum Transporter.</p></details><details><summary>Verliere ich die Herstellergarantie, wenn ich nicht in der Vertragswerkstatt warten lasse?</summary><p>Nein. Wartung nach Herstellervorgaben mit geeigneten Teilen erhält Ihre Garantie – auch bei uns als freier Werkstatt.</p></details><details><summary>Wann ist die HU/AU bei Ihnen möglich?</summary><p>Die Haupt- und Abgasuntersuchung findet direkt bei uns statt: montags und mittwochs um 9:00 Uhr, freitags um 14:30 Uhr. Am besten fragen Sie vorab einen Termin an.</p></details><details><summary>Bieten Sie einen Hol- und Bringservice an?</summary><p>Ja. Auf Wunsch holen wir Ihr Auto ab und bringen es nach getaner Arbeit zurück.</p></details><details><summary>Wann haben Sie geöffnet?</summary><p>Montag bis Freitag von 8:00 bis 19:00 Uhr und samstags von 8:00 bis 15:00 Uhr. Sonntags ist geschlossen.</p></details></div></div></section>
+
+<section class="sec book alt" id="termin"><div class="wrap grid">
   <div>
-    <p class="eyebrow" data-de="Termin" data-en="Booking">Termin</p>
-    <h2 data-de="Termin in einer Minute" data-en="Book in a minute">Termin in einer Minute</h2>
-    <p class="lead" data-de="Ihre Anfrage landet direkt im CRM der Werkstatt, das Team bestätigt den Termin telefonisch oder per WhatsApp. Probieren Sie es aus: Nach dem Absenden öffnen Sie oben das CRM." data-en="Your request goes straight into the workshop's CRM, and the team confirms the time by phone or WhatsApp. Try it: after sending, open the CRM at the top of the page.">Ihre Anfrage landet direkt im CRM der Werkstatt, das Team bestätigt den Termin telefonisch oder per WhatsApp. Probieren Sie es aus: Nach dem Absenden öffnen Sie oben das CRM.</p>
+    <p class="eyebrow">Termin</p>
+    <h2>Termin in einer Minute</h2>
+    <p class="lead">Ihre Anfrage geht direkt an unsere Werkstatt, das Team bestätigt den Termin telefonisch. Lieber direkt sprechen? Rufen Sie uns an.</p>
     <div class="contacts">
-      <div><span data-de="Adresse" data-en="Address">Adresse</span><b>Waterstroate 22, 48231 Warendorf</b></div>
-      <div><span data-de="Telefon" data-en="Phone">Telefon</span><b><a href="tel:+4925817894670">02581 / 789 46 70</a></b></div>
+      <div><span>Telefon</span><b><a href="tel:+4925817894670">02581 / 789 46 70</a></b></div>
       <div><span>E-Mail</span><b><a href="mailto:info@autohauspeters.com">info@autohauspeters.com</a></b></div>
-      <div><span data-de="Öffnungszeiten" data-en="Hours">Öffnungszeiten</span><b data-de="Mo–Fr 08:00–19:00 · Sa 08:00–15:00 · So geschlossen" data-en="Mon–Fri 08:00–19:00 · Sat 08:00–15:00 · Sun closed">Mo–Fr 08:00–19:00 · Sa 08:00–15:00 · So geschlossen</b></div>
-      <div><span data-de="TÜV-Service" data-en="TÜV service">TÜV-Service</span><b data-de="Mo &amp; Mi 09:00 · Fr 14:30 Uhr" data-en="Mon &amp; Wed 09:00 · Fri 14:30">Mo &amp; Mi 09:00 · Fr 14:30 Uhr</b></div>
+      <div><span>Adresse</span><b><a href="https://www.google.com/maps/search/?api=1&query=Autohaus+Peters+und+Rohr+Waterstroate+22+48231+Warendorf" target="_blank" rel="noopener">Waterstroate 22, 48231 Warendorf</a></b></div>
+      <div><span>Öffnungszeiten</span><b>Mo–Fr 08:00 – 19:00 · Sa 08:00 – 15:00 · So geschlossen</b></div>
+      <div><span>HU/AU im Haus</span><b>Mo 09:00 · Mi 09:00 · Fr 14:30 Uhr</b></div>
     </div>
   </div>
-  <form class="form" id="bform" novalidate>
+  <form class="form" id="bform" novalidate data-mail="info@autohauspeters.com" data-tel="+4925817894670" data-tel-label="02581 / 789 46 70">
     <div class="two">
-      <label><span data-de="Name" data-en="Name">Name</span><input name="name" autocomplete="name" maxlength="60" required></label>
-      <label><span data-de="Telefon" data-en="Phone">Telefon</span><input name="phone" type="tel" autocomplete="tel" placeholder="+49" maxlength="20" required></label>
+      <label>Name<input name="name" autocomplete="name" maxlength="60" required></label>
+      <label>Telefon<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="z. B. 0170 …" maxlength="24" required></label>
     </div>
     <div class="two">
-      <label><span data-de="Fahrzeug" data-en="Car">Fahrzeug</span><input name="car" placeholder="VW Golf 2018" maxlength="60" required></label>
-      <label><span data-de="Leistung" data-en="Service">Leistung</span><select name="service" id="svcSel"></select></label>
+      <label>Fahrzeug<input name="car" placeholder="z. B. VW Golf, 2018" maxlength="60" required></label>
+      <label>Leistung<select name="service"><option>Inspektion &amp; Wartung</option><option>Reparatur (alle Fabrikate)</option><option>HU/AU (TÜV)</option><option>Reifenservice &amp; Einlagerung</option><option>Klimaservice</option><option>Karosserie &amp; Glas</option><option>Hol- und Bringservice</option><option>Neu- und Gebrauchtwagen</option><option>Hochzeitsfahrzeug</option><option>Sonstiges</option></select></label>
     </div>
     <div class="two">
-      <label><span data-de="Datum" data-en="Date">Datum</span><input name="date" type="date" required></label>
-      <label><span data-de="Uhrzeit" data-en="Time">Uhrzeit</span><select name="time" id="timeSel"></select></label>
+      <label>Wunschtermin <small>(optional)</small><input name="date" type="date"></label>
+      <label>Uhrzeit <small>(optional)</small><select name="time"></select></label>
     </div>
-    <label><span data-de="Anmerkung" data-en="Comment">Anmerkung</span><textarea name="note" maxlength="500" data-ph-de="Was ist defekt? Hol- und Bringservice gewünscht?" data-ph-en="What is wrong? Do you want pick-up and delivery?"></textarea></label>
+    <label>Anmerkung <small>(optional)</small><textarea name="note" maxlength="600" placeholder="Was ist zu tun? Hol- und Bringservice gewünscht?"></textarea></label>
+    <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check"><input type="checkbox" name="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr in der <a href="datenschutz/">Datenschutzerklärung</a>.</span></label>
     <div class="err" id="ferr" role="alert"></div>
-    <button class="btn" type="submit" data-de="Anfrage senden" data-en="Send request">Anfrage senden</button>
+    <button class="btn" type="submit">Anfrage senden</button>
     <div class="ok" id="fok" role="status"></div>
   </form>
 </div></section>
-
-<style>
-.foot{padding:36px 0 48px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-</style>
-<footer class="foot"><div class="wrap">
-  <span>© 2026 Autohaus Peters GmbH · Warendorf · <span data-de="Designentwurf (Demo) von Luco" data-en="design draft (demo) by Luco">Designentwurf (Demo) von Luco</span></span>
-  <button type="button" class="cklink" data-ck="open" data-de="Cookie-Einstellungen" data-en="Cookie settings">Cookie-Einstellungen</button>
-  <span data-de="Fotos: Unsplash (Graham Pengelly u. a.) und KI-Generierung, Platzhalter" data-en="Photos: Unsplash (Graham Pengelly and others) and AI generation, placeholders">Fotos: Unsplash (Graham Pengelly u. a.) und KI-Generierung, Platzhalter</span>
-</div></footer>
-<div class="ck" id="ck" role="dialog" aria-labelledby="ck-t" aria-describedby="ck-d" hidden>
- <span class="ckbadge" data-de="Demo" data-en="Demo">Demo</span>
- <h3 id="ck-t"><i></i><span data-de="Wir verwenden Cookies" data-en="We use cookies">Wir verwenden Cookies</span></h3>
- <p id="ck-d" data-de="Notwendige Cookies sorgen dafür, dass die Website funktioniert. Statistik- und Marketing-Cookies setzen wir nur mit Ihrer Einwilligung. Ihre Auswahl können Sie jederzeit unten auf der Seite ändern." data-en="Necessary cookies keep the site working. Analytics and marketing cookies are only switched on with your consent. You can change your choice any time at the bottom of the page.">Notwendige Cookies sorgen dafür, dass die Website funktioniert. Statistik- und Marketing-Cookies setzen wir nur mit Ihrer Einwilligung. Ihre Auswahl können Sie jederzeit unten auf der Seite ändern.</p>
- <div class="row">
-  <button class="btn" type="button" data-ck="all" data-de="Alle akzeptieren" data-en="Accept all">Alle akzeptieren</button>
-  <button class="btn line" type="button" data-ck="none" data-de="Nur notwendige" data-en="Necessary only">Nur notwendige</button>
-  <button class="btn line" type="button" data-ck="open" data-de="Anpassen" data-en="Customise">Anpassen</button>
- </div>
-</div>
-<div class="ckm" id="ckm" role="dialog" aria-modal="true" aria-labelledby="ckm-t" hidden>
- <div class="panel">
-  <span class="ckbadge" data-de="Demo · diese Seite setzt keine Tracking-Cookies" data-en="Demo · this site sets no tracking cookies">Demo · diese Seite setzt keine Tracking-Cookies</span>
-  <h2 id="ckm-t" data-de="Cookie-Einstellungen" data-en="Cookie settings">Cookie-Einstellungen</h2>
-  <p class="lead" data-de="Wählen Sie, welche Kategorien erlaubt sind. Öffnen Sie eine Kategorie, um die Cookie-Tabelle zu sehen." data-en="Choose which categories to allow. Open a category to see its cookie table.">Wählen Sie, welche Kategorien erlaubt sind. Öffnen Sie eine Kategorie, um die Cookie-Tabelle zu sehen.</p>
-  <div id="ckcats"></div>
-  <div class="row">
-   <button class="btn line" type="button" data-ck="none" data-de="Alle ablehnen" data-en="Reject all">Alle ablehnen</button>
-   <button class="btn line" type="button" data-ck="save" data-de="Auswahl speichern" data-en="Save choice">Auswahl speichern</button>
-   <button class="btn" type="button" data-ck="all" data-de="Alle akzeptieren" data-en="Accept all">Alle akzeptieren</button>
-  </div>
- </div>
-</div>
-<div class="cktoast" id="cktoast" role="status" aria-live="polite"></div>
-
 </main>
-
-<style>
-#crm{min-height:calc(100vh - 110px);padding:28px 0 60px}
-.crm-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.crm-top h1{font-size:clamp(24px,3vw,34px)}
-.crm-top .note{color:var(--mute);font-size:13px;margin-top:6px}
-.crm-actions{display:flex;flex-wrap:wrap;gap:10px}
-.crm-actions input{min-height:42px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:0 16px;font:500 15px var(--body);width:220px}
-.crm-actions .btn{min-height:42px;padding:0 16px;font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.kpi span{color:var(--mute);font-size:13px}.kpi b{display:block;font:600 26px var(--head);margin-top:4px;white-space:nowrap}
-.board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
-.col{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:300px;scroll-snap-align:start;transition:border-color .2s}
-.col.over{border-color:var(--red)}
-.col h3{font:700 14px var(--body);display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px}
-.col h3 i{font-style:normal;color:var(--mute);font-weight:500}
-.col h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px}
-.col h3 span{display:flex;align-items:center;margin-right:auto}
-.cards{display:grid;gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:grab;text-align:left;color:inherit;font:inherit;width:100%}
-.card:hover{border-color:#44444c}.card.dragging{opacity:.45}
-.card b{display:block;font-size:15px}.card .car{color:var(--mute);font-size:13px}
-.card .meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:#cfcac3}
-.card .tag{background:#26262c;border-radius:999px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.empty{color:var(--mute);font-size:13px;text-align:center;padding:24px 8px;border:1px dashed var(--line);border-radius:12px}
-.drawer{position:fixed;inset:0;z-index:50;display:none}
-.drawer.open{display:block}
-.drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
-.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);padding:24px;overflow-y:auto;display:grid;gap:14px;align-content:start}
-.drawer h2{font-size:22px}
-.drawer .row{display:grid;gap:4px}.drawer .row span{color:var(--mute);font-size:13px}
-.drawer select,.drawer input,.drawer textarea{min-height:44px;background:#0f0f12;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 15px var(--body);padding:10px 12px;width:100%}
-.drawer .acts{display:flex;flex-wrap:wrap;gap:10px}
-.x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
-.log{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
-@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.crm-actions input{width:100%}.crm-actions{width:100%}}
-</style>
-<main id="crm" hidden><div class="wrap">
-  <div class="crm-top">
-    <div><h1 data-de="CRM · Anfragen" data-en="CRM · Requests">CRM · Anfragen</h1><p class="note" data-de="Demo: Die Daten bleiben nur in Ihrem Browser. Ziehen Sie Karten zwischen die Spalten oder öffnen Sie eine Karte." data-en="Demo: data is stored only in your browser. Drag cards between columns or open a card.">Demo: Die Daten bleiben nur in Ihrem Browser. Ziehen Sie Karten zwischen die Spalten oder öffnen Sie eine Karte.</p></div>
-    <div class="crm-actions"><input id="q" type="search" data-ph-de="Suche: Name, Fahrzeug, Telefon" data-ph-en="Search: name, car, phone" aria-label="Search"><a class="btn line" href="#top" data-de="← Zur Website" data-en="← Back to site">← Zur Website</a><button class="btn line" type="button" id="reset" data-de="Demo zurücksetzen" data-en="Reset demo">Demo zurücksetzen</button></div>
+<footer class="foot"><div class="wrap">
+  <div class="cols4">
+    <div><h3>Autohaus Peters</h3><ul><li>Freie Kfz-Meisterwerkstatt &amp; Autohaus</li><li>Waterstroate 22, 48231 Warendorf</li><li><a href="tel:+4925817894670">02581 / 789 46 70</a></li><li><a href="mailto:info@autohauspeters.com">info@autohauspeters.com</a></li></ul></div>
+    <div><h3>Leistungen</h3><ul><li><a href="inspektion-warendorf/">Inspektion &amp; Wartung</a></li><li><a href="tuev-warendorf/">HU/AU (TÜV)</a></li><li><a href="autoreparatur-warendorf/">Reparatur</a></li><li><a href="reifenwechsel-warendorf/">Reifenservice</a></li><li><a href="klimaservice-warendorf/">Klimaservice</a></li><li><a href="karosserie-warendorf/">Karosserie &amp; Glas</a></li><li><a href="hol-und-bringservice/">Hol- &amp; Bringservice</a></li><li><a href="hochzeitsauto-warendorf/">Hochzeitsauto</a></li></ul></div>
+    <div><h3>Öffnungszeiten</h3><ul><li>Montag – Freitag: 08:00 – 19:00</li><li>Samstag: 08:00 – 15:00</li><li>Sonntag: geschlossen</li></ul></div>
+    <div><h3>Service</h3><ul><li><a href="#termin">Termin anfragen</a></li><li><a href="kontakt/">Kontakt &amp; Anfahrt</a></li><li><a href="impressum/">Impressum</a></li><li><a href="datenschutz/">Datenschutz</a></li></ul></div>
   </div>
-  <div class="kpis" id="kpis"></div>
-  <div class="board" id="board"></div>
-</div></main>
-
-<div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle"><button class="x" type="button" data-close aria-label="Close">×</button><div id="dBody"></div></div></div>
-
-<script>
-{
-const T={de:{svc:["Inspektion & Wartung","Reparatur (alle Fabrikate)","HU/AU (TÜV)","Reifenservice & Einlagerung","Klimaservice","Karosserie & Glas"],
- cols:["Neu","Bestätigt","In Arbeit","Fertig"],kpi:["Neue Anfragen","In Arbeit","Diese Woche fertig","Summe in Arbeit"],
- prices:[["Reparatur aller Fabrikate","herstellerspezifisch, vom Kleinwagen bis zum Transporter","alle Marken"],["Haupt- und Abgasuntersuchung (HU/AU)","direkt bei uns im Haus","Mo · Mi · Fr"],["Inspektion & Kundendienst","Wartung nach Herstellervorgaben, ohne Garantieverlust","auf Anfrage"],["Reifenservice & Einlagerung","Wechsel, Wuchten und sichere Einlagerung Ihrer Räder","saisonal"],["Klimaanlagen-Service","Prüfung, Desinfektion und Befüllung","auf Anfrage"],["Karosserie & Glasreparatur","von Kratzern bis Unfallschaden","auf Anfrage"],["Neu- und Gebrauchtwagen","Beratung und Verkauf zu fairen Konditionen","vor Ort"],["Hol- und Bringservice","wir holen Ihr Auto ab und bringen es zurück","auf Wunsch"],["Hochzeitsfahrzeug Buick LeSabre","Klassiker für Hochzeit, Jubiläum, Abiball oder einfach so","auf Anfrage"]],
- err:"Bitte Name, Telefon, Fahrzeug und Datum ausfüllen.",closed:"Sonntags ist die Werkstatt geschlossen. Bitte wählen Sie einen anderen Tag.",ok:"Danke! Ihre Anfrage wurde angelegt. Öffnen Sie oben das CRM: Sie steht bereits in der Spalte „Neu“.",
- d:{phone:"Telefon",car:"Fahrzeug",svc:"Leistung",when:"Datum und Uhrzeit",note:"Anmerkung",status:"Status",master:"Zuständig",price:"Betrag, €",save:"Speichern",del:"Löschen",wa:"Per WhatsApp schreiben",hist:"Verlauf",created:"Über die Website angelegt",moved:"Status →",none:"Nicht zugewiesen",empty:"Keine Anfragen"},
- masters:["Nicht zugewiesen","Meister · Motor","Meister · Fahrwerk","Karosserie · Lack"]},
- en:{svc:["Service and maintenance","Repair (all makes)","HU/AU (TÜV)","Tyre service and storage","Air-con service","Bodywork and glass"],
- cols:["New","Confirmed","In progress","Done"],kpi:["New requests","In progress","Done this week","Value in progress"],
- prices:[["Repairs for all makes","to manufacturer specifications, from small cars to vans","all makes"],["Main and emissions inspection (HU/AU)","right here in the workshop","Mon · Wed · Fri"],["Service and maintenance","to manufacturer specifications, warranty stays intact","on request"],["Tyre service and storage","changing, balancing and safe storage of your wheels","seasonal"],["Air-con service","checking, disinfection and refilling","on request"],["Bodywork and glass repair","from scratches to accident damage","on request"],["New and used cars","advice and sales on fair terms","on site"],["Pick-up and delivery","we collect your car and bring it back","on request"],["Wedding car Buick LeSabre","a classic for weddings, anniversaries, proms or just for fun","on request"]],
- err:"Please fill in name, phone, car and date.",closed:"The workshop is closed on Sundays. Please choose another day.",ok:"Thank you! Your request was created. Open the CRM at the top: it is already in the New column.",
- d:{phone:"Phone",car:"Car",svc:"Service",when:"Date and time",note:"Comment",status:"Status",master:"Assigned to",price:"Amount, €",save:"Save",del:"Delete",wa:"Message on WhatsApp",hist:"History",created:"Created from website",moved:"Status →",none:"Not assigned",empty:"No requests"},
- masters:["Not assigned","Master · engine","Master · chassis","Bodywork · paint"]}};
-const COLC=["#e0283a","#e6a13a","#4c8dff","#3ccf8e"];
-let L="de";try{const s=localStorage.getItem("peters-lang");if(s==="en"||s==="de")L=s;}catch(e){}
-const KEY="peters-crm-v1";
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pad=n=>String(n).padStart(2,"0");
-const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d);};
-const openDay=n=>{const d=new Date();d.setDate(d.getDate()+n);if(d.getDay()===0)d.setDate(d.getDate()+1);return ymd(d);};
-const loc=()=>L==="de"?"de-DE":"en-GB";
-function seed(){const now=Date.now();return[
- {id:"a1",name:"Jan Hoffmann",phone:"0170 000 11 22",car:"VW Golf 7 Variant",svc:2,date:openDay(1),time:"09:00",note:"HU/AU läuft bald ab",status:0,master:0,price:0,log:[[now-36e5,"c"]]},
- {id:"a2",name:"Lena Schröder",phone:"0151 000 33 44",car:"Opel Corsa F",svc:4,date:openDay(2),time:"11:00",note:"Klima kühlt nicht mehr",status:0,master:0,price:0,log:[[now-72e5,"c"]]},
- {id:"a3",name:"Thomas Kuhlmann",phone:"0160 000 55 66",car:"Audi A4 Avant",svc:0,date:openDay(0),time:"09:00",note:"",status:1,master:1,price:420,log:[[now-864e5,"c"],[now-5e6,"s1"]]},
- {id:"a4",name:"Sabine Wessels",phone:"0176 000 77 88",car:"Ford Transit Custom",svc:1,date:openDay(-1),time:"14:00",note:"Motorkontrollleuchte leuchtet",status:2,master:1,price:780,log:[[now-1728e5,"c"],[now-1.5e8,"s1"],[now-8.64e7,"s2"]]},
- {id:"a5",name:"Markus Niehaus",phone:"0171 000 99 00",car:"BMW 320d Touring",svc:5,date:openDay(-2),time:"11:00",note:"Steinschlag in der Frontscheibe",status:2,master:3,price:340,log:[[now-2.6e8,"c"],[now-2.2e8,"s1"],[now-1.8e8,"s2"]]},
- {id:"a6",name:"Claudia Brüggemann",phone:"0152 000 12 34",car:"Mercedes C 220 d",svc:3,date:openDay(-3),time:"15:00",note:"Räderwechsel und Einlagerung",status:3,master:2,price:260,log:[[now-3.4e8,"c"],[now-3e8,"s1"],[now-2.8e8,"s2"],[now-2e8,"s3"]]}];}
-let DB;function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(r))return r;}catch(e){}return seed();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
-DB=load();
-
-const $=s=>document.querySelector(s);
-function i18n(){
- document.documentElement.lang=L;
- document.querySelectorAll("[data-de]").forEach(el=>{el.textContent=el.getAttribute("data-"+L);});
- document.querySelectorAll("[data-ph-de]").forEach(el=>{el.placeholder=el.getAttribute("data-ph-"+L);});
- $("#l-de").setAttribute("aria-pressed",L==="de");$("#l-en").setAttribute("aria-pressed",L==="en");
- const sv=$("#svcSel"),keep=sv.value;sv.innerHTML=T[L].svc.map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join("");if(keep)sv.value=keep;
- $("#ptable").innerHTML=T[L].prices.map(p=>'<div class="prow"><div><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div><em>'+esc(p[2])+'</em></div>').join("");
- renderCRM();
-}
-function setL(l){L=l;try{localStorage.setItem("peters-lang",l);}catch(e){}i18n();}
-$("#l-de").onclick=()=>setL("de");$("#l-en").onclick=()=>setL("en");
-
-const ts=$("#timeSel");
-const df=$('#bform [name="date"]');df.min=ymd(new Date());df.value=openDay(1);
-function fillTimes(){const d=new Date(df.value+"T12:00:00"),last=d.getDay()===6?14:18,keep=ts.value;ts.innerHTML="";for(let h=8;h<=last;h++){ts.insertAdjacentHTML("beforeend",'<option>'+pad(h)+':00</option>');}if([...ts.options].some(o=>o.value===keep))ts.value=keep;}
-df.addEventListener("change",fillTimes);fillTimes();
-$("#bform").addEventListener("submit",e=>{
- e.preventDefault();const f=e.target,g=n=>f.elements[n].value.trim();
- const ok=$("#fok"),er=$("#ferr");ok.classList.remove("show");
- if(!g("name")||!g("phone")||!g("car")||!g("date")){er.textContent=T[L].err;return;}
- if(new Date(g("date")+"T12:00:00").getDay()===0){er.textContent=T[L].closed;return;}
- er.textContent="";
- DB.unshift({id:"r"+Date.now().toString(36),name:g("name"),phone:g("phone"),car:g("car"),svc:+g("service"),date:g("date"),time:g("time"),note:g("note"),status:0,master:0,price:0,log:[[Date.now(),"c"]]});
- save();renderCRM();ok.textContent=T[L].ok;ok.classList.add("show");f.reset();df.value=openDay(1);fillTimes();
-});
-
-function fmtDate(d){if(!d)return"";const [y,m,dd]=d.split("-");return dd+"."+m;}
-function money(n){return(+n||0).toLocaleString(loc())+" €";}
-function renderCRM(){
- $("#newCount").textContent=DB.filter(r=>r.status===0).length;
- const q=($("#q").value||"").toLowerCase();
- const list=DB.filter(r=>!q||[r.name,r.car,r.phone].join(" ").toLowerCase().includes(q));
- const wk=Date.now()-7*864e5;
- const k=[DB.filter(r=>r.status===0).length,DB.filter(r=>r.status===2).length,DB.filter(r=>r.status===3&&(r.log.slice(-1)[0]||[0])[0]>wk).length,money(DB.filter(r=>r.status===1||r.status===2).reduce((a,r)=>a+(+r.price||0),0))];
- $("#kpis").innerHTML=T[L].kpi.map((t,i)=>'<div class="kpi"><span>'+esc(t)+'</span><b>'+esc(k[i])+'</b></div>').join("");
- $("#board").innerHTML=T[L].cols.map((c,ci)=>{const items=list.filter(r=>r.status===ci);
-  return '<section class="col" data-col="'+ci+'" style="--c:'+COLC[ci]+'"><h3><span>'+esc(c)+'</span><i>'+items.length+'</i></h3><div class="cards">'+
-  (items.length?items.map(r=>'<button type="button" class="card" draggable="true" data-id="'+esc(r.id)+'"><b>'+esc(r.name)+'</b><span class="car">'+esc(r.car)+'</span><span class="meta"><span class="tag">'+esc(T[L].svc[r.svc]||"")+'</span><span>'+esc(fmtDate(r.date))+' '+esc(r.time)+'</span></span></button>').join(""):'<div class="empty">'+esc(T[L].d.empty)+'</div>')+'</div></section>';}).join("");
-}
-$("#q").addEventListener("input",renderCRM);
-$("#reset").onclick=()=>{DB=seed();save();renderCRM();};
-
-let dragId=null;
-$("#board").addEventListener("dragstart",e=>{const c=e.target.closest(".card");if(!c)return;dragId=c.dataset.id;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId);}catch(x){}});
-$("#board").addEventListener("dragend",e=>{const c=e.target.closest(".card");if(c)c.classList.remove("dragging");document.querySelectorAll(".col.over").forEach(x=>x.classList.remove("over"));});
-$("#board").addEventListener("dragover",e=>{const col=e.target.closest(".col");if(!col||!dragId)return;e.preventDefault();document.querySelectorAll(".col.over").forEach(x=>x!==col&&x.classList.remove("over"));col.classList.add("over");});
-$("#board").addEventListener("drop",e=>{const col=e.target.closest(".col");if(!col||!dragId)return;e.preventDefault();move(dragId,+col.dataset.col);dragId=null;});
-function move(id,st){const r=DB.find(x=>x.id===id);if(!r||r.status===st)return;r.status=st;r.log.push([Date.now(),"s"+st]);save();renderCRM();}
-$("#board").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openCard(c.dataset.id);});
-
-const dr=$("#drawer");let lastFocus=null;
-function openCard(id){
- const r=DB.find(x=>x.id===id);if(!r)return;const d=T[L].d;lastFocus=document.activeElement;
- const waText=encodeURIComponent((L==="de"?"Guten Tag! Hier ist Autohaus Peters zu Ihrem Termin: ":"Hello! This is Autohaus Peters about your booking: ")+r.car+", "+fmtDate(r.date)+" "+r.time);
- $("#dBody").innerHTML='<h2 id="dTitle">'+esc(r.name)+'</h2>'+
- '<div class="row"><span>'+esc(d.phone)+'</span><b>'+esc(r.phone)+'</b></div>'+
- '<div class="row"><span>'+esc(d.car)+'</span><b>'+esc(r.car)+'</b></div>'+
- '<div class="row"><span>'+esc(d.svc)+'</span><b>'+esc(T[L].svc[r.svc]||"")+'</b></div>'+
- '<div class="row"><span>'+esc(d.when)+'</span><b>'+esc(fmtDate(r.date))+' · '+esc(r.time)+'</b></div>'+
- (r.note?'<div class="row"><span>'+esc(d.note)+'</span><p>'+esc(r.note)+'</p></div>':'')+
- '<label class="row"><span>'+esc(d.status)+'</span><select id="dSt">'+T[L].cols.map((c,i)=>'<option value="'+i+'"'+(i===r.status?' selected':'')+'>'+esc(c)+'</option>').join("")+'</select></label>'+
- '<label class="row"><span>'+esc(d.master)+'</span><select id="dMa">'+T[L].masters.map((m,i)=>'<option value="'+i+'"'+(i===r.master?' selected':'')+'>'+esc(m)+'</option>').join("")+'</select></label>'+
- '<label class="row"><span>'+esc(d.price)+'</span><input id="dPr" type="number" min="0" step="10" inputmode="numeric" value="'+esc(r.price||"")+'"></label>'+
- '<div class="acts"><button class="btn" type="button" id="dSave">'+esc(d.save)+'</button><a class="btn line" href="https://wa.me/?text='+waText+'" target="_blank" rel="noopener">'+esc(d.wa)+'</a><button class="btn line" type="button" id="dDel">'+esc(d.del)+'</button></div>'+
- '<div class="log"><b>'+esc(d.hist)+'</b>'+r.log.slice().reverse().map(l=>'<span>'+esc(new Date(l[0]).toLocaleString(loc(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))+' · '+esc(l[1]==="c"?d.created:d.moved+" "+(T[L].cols[+l[1].slice(1)]||""))+'</span>').join("")+'</div>';
- dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("#dSt").focus();
- $("#dSave").onclick=()=>{const st=+$("#dSt").value;if(st!==r.status){r.status=st;r.log.push([Date.now(),"s"+st]);}r.master=+$("#dMa").value;r.price=Math.max(0,+$("#dPr").value||0);save();renderCRM();closeD();};
- $("#dDel").onclick=()=>{DB=DB.filter(x=>x.id!==r.id);save();renderCRM();closeD();};
-}
-function closeD(){dr.classList.remove("open");dr.setAttribute("aria-hidden","true");if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
-dr.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeD();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("open"))closeD();});
-
-function route(){const h=location.hash.replace("#","");const crm=h==="crm";$("#crm").hidden=!crm;$("#site").hidden=crm;
- document.title=crm?"CRM · Peters":"Autohaus Peters Warendorf — Kfz-Meisterwerkstatt & Autohaus";
- if(crm){window.scrollTo(0,0);renderCRM();}else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView();}}
-window.addEventListener("hashchange",route);
-i18n();route();
-}
-</script>
-
-<script>
-/* cookie consent: demo only, nothing is loaded and no tracking cookies are set */
-(function(){
- const KEY="peters-consent",ck=document.getElementById("ck"),m=document.getElementById("ckm"),cats=document.getElementById("ckcats"),toast=document.getElementById("cktoast");
- const lang=()=>document.documentElement.lang==="en"?"en":"de";
- const C={
-  de:{h:["Name","Anbieter","Zweck","Laufzeit"],
-   c:[{id:"nec",t:"Notwendig",d:"Für den Betrieb der Website erforderlich, immer aktiv.",fixed:true,rows:[["peters-consent","Autohaus Peters","Speichert Ihre Cookie-Auswahl","12 Monate"],["peters-lang","Autohaus Peters","Merkt sich die Sprache der Website","unbegrenzt"],["peters-crm-v1","Autohaus Peters","Demo-Daten des CRM in Ihrem Browser","unbegrenzt"]]},
-      {id:"ana",t:"Statistik",d:"Hilft uns zu verstehen, welche Seiten besucht werden.",rows:[["_ga","Google Analytics","Unterscheidet Besucher","2 Jahre"],["_ga_*","Google Analytics","Speichert den Sitzungsstatus","2 Jahre"]]},
-      {id:"mkt",t:"Marketing",d:"Werbung und Remarketing in sozialen Netzwerken.",rows:[["_fbp","Meta","Remarketing auf Facebook und Instagram","3 Monate"],["_gcl_au","Google Ads","Conversion-Tracking","3 Monate"]]}],
-   saved:"Auswahl gespeichert",set:"Cookie-Einstellungen"},
-  en:{h:["Name","Provider","Purpose","Duration"],
-   c:[{id:"nec",t:"Necessary",d:"Needed for the site to work, always on.",fixed:true,rows:[["peters-consent","Autohaus Peters","Stores your cookie choice","12 months"],["peters-lang","Autohaus Peters","Remembers the site language","No expiry"],["peters-crm-v1","Autohaus Peters","Demo CRM data in your browser","No expiry"]]},
-      {id:"ana",t:"Analytics",d:"Helps us see which pages people visit.",rows:[["_ga","Google Analytics","Tells visitors apart","2 years"],["_ga_*","Google Analytics","Keeps the session state","2 years"]]},
-      {id:"mkt",t:"Marketing",d:"Ads and remarketing on social media.",rows:[["_fbp","Meta","Remarketing on Facebook and Instagram","3 months"],["_gcl_au","Google Ads","Conversion tracking","3 months"]]}],
-   saved:"Choice saved",set:"Cookie settings"}};
- const e=s=>String(s).replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));
- function get(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(_){return null;}}
- function put(ana,mkt){const v={nec:true,ana:!!ana,mkt:!!mkt,at:Date.now(),v:1};try{localStorage.setItem(KEY,JSON.stringify(v));}catch(_){}return v;}
- function draw(){const L=C[lang()],s=get()||{ana:false,mkt:false};
-  cats.innerHTML=L.c.map(c=>'<details class="ckc"><summary><span class="sw"><input type="checkbox" data-cat="'+c.id+'" aria-label="'+e(c.t)+'"'+(c.fixed||s[c.id]?" checked":"")+(c.fixed?" disabled":"")+'><span></span></span><b>'+e(c.t)+'<small>'+e(c.d)+'</small></b><span class="chev" aria-hidden="true">⌄</span></summary><div class="ckwrap"><table class="ckt"><thead><tr>'+L.h.map(h=>'<th>'+e(h)+'</th>').join("")+'</tr></thead><tbody>'+c.rows.map(r=>'<tr>'+r.map(x=>'<td>'+e(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></details>').join("");
-  cats.querySelectorAll(".sw input").forEach(i=>i.addEventListener("click",ev=>ev.stopPropagation()));
- }
- let last=null;
- function openM(){last=document.activeElement;draw();m.hidden=false;document.body.style.overflow="hidden";m.querySelector("summary").focus();}
- function closeM(){m.hidden=true;document.body.style.overflow="";if(last&&last.focus)last.focus();}
- function hideBar(){ck.classList.remove("show");setTimeout(()=>{ck.hidden=true;},400);}
- function done(v){hideBar();closeM();toast.textContent=C[lang()].saved+" · "+(v.ana?"✓":"✕")+" "+C[lang()].c[1].t+" · "+(v.mkt?"✓":"✕")+" "+C[lang()].c[2].t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600);}
- document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ck]");if(!b)return;const a=b.getAttribute("data-ck");
-  if(a==="open")openM();
-  else if(a==="all")done(put(true,true));
-  else if(a==="none")done(put(false,false));
-  else if(a==="save"){const q=id=>{const i=cats.querySelector('[data-cat="'+id+'"]');return i&&i.checked;};done(put(q("ana"),q("mkt")));}
- });
- m.addEventListener("click",ev=>{if(ev.target===m)closeM();});
- document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!m.hidden)closeM();});
- new MutationObserver(()=>{if(!m.hidden)draw();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
- /* demo mode: the banner shows on every visit so it can be presented to clients */
- setTimeout(()=>{ck.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ck.classList.add("show")));},900);
-})();
-</script>
+  <div class="base"><span>© 2026 Autohaus Peters, Warendorf</span><span>Diese Website verwendet keine Cookies.</span></div>
+</div></footer>
+<nav class="mbar" aria-label="Schnellkontakt"><a href="tel:+4925817894670">Anrufen</a><a href="https://www.google.com/maps/search/?api=1&query=Autohaus+Peters+und+Rohr+Waterstroate+22+48231+Warendorf" target="_blank" rel="noopener">Route</a><a class="main" href="#termin">Termin anfragen</a></nav>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
